@@ -1,0 +1,80 @@
+/**
+ * 날씨 앱 전용 스타일
+ */
+
+/* 날씨 카드 그라데이션 배경 */
+.weather-card-day {
+  background: linear-gradient(to bottom right, #4facfe 0%, #00f2fe 100%);
+  color: #fff;
+}
+
+.weather-card-night {
+  background: linear-gradient(to bottom right, #141e30 0%, #243b55 100%);
+  color: #fff;
+}
+
+.weather-card-cloudy {
+  background: linear-gradient(to bottom right, #8e9eab 0%, #eef2f3 100%);
+  color: #333;
+}
+
+.weather-card-rainy {
+  background: linear-gradient(to bottom right, #3a7bd5 0%, #3a6073 100%);
+  color: #fff;
+}
+
+.weather-card-snowy {
+  background: linear-gradient(to bottom right, #e6dada 0%, #274046 100%);
+  color: #fff;
+}
+
+/* 날씨 아이콘 효과 */
+.weather-icon {
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
+}
+
+.dark .weather-icon {
+  filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.4));
+}
+
+/* 시간별 예보 스크롤 영역 */
+.hourly-forecast-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+
+.hourly-forecast-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.hourly-forecast-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hourly-forecast-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--muted);
+  border-radius: 10px;
+}
+
+/* 애니메이션 효과 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* 위치 버튼 효과 */
+.location-button {
+  transition: all 0.2s ease;
+}
+
+.location-button:hover {
+  transform: translateY(-2px);
+}
+
+.location-button:active {
+  transform: translateY(0);
+}

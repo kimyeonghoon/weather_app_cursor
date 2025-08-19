@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+#요구사항 명세서
+---
 
-## Getting Started
+## 1. 프로젝트 개요
+- **목적**: 사용자가 선택한 지역의 실시간 날씨 정보를 제공하는 반응형 웹앱
+- **기술 스택**: React/Next.js + shadcn/ui + Tailwind CSS
+- **타겟 디바이스**: 데스크톱, 태블릿, 모바일
 
-First, run the development server:
+## 2. 핵심 기능 요구사항
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### 2.1 지역 선택 기능
+- **지역 검색**: 
+  - 자동완성 기능이 있는 검색 입력창 (shadcn Command 컴포넌트 활용)
+  - 한국 주요 도시 및 구/군 단위 검색 지원
+- **즐겨찾기 지역**: 
+  - 최대 5개 지역 저장 (LocalStorage 활용)
+  - 빠른 선택을 위한 즐겨찾기 버튼
+- **현재 위치**: 
+  - GPS 기반 현재 위치 자동 감지 (Geolocation API)
+  - 위치 권한 요청 처리
+
+### 2.2 날씨 정보 표시
+- **현재 날씨**:
+  - 온도, 체감온도, 습도, 바람속도
+  - 날씨 아이콘 및 상태 텍스트
+  - 일출/일몰 시간
+- **5일 예보**:
+  - 날짜별 최고/최저 온도
+  - 강수 확률
+  - 날씨 상태 아이콘
+- **시간별 예보** (24시간):
+  - 3시간 간격 날씨 정보
+  - 온도 그래프 (Chart.js 또는 Recharts)
+
+## 3. UI/UX 컴포넌트 명세
+
+### 3.1 레이아웃 구조
+```
+Header (지역 선택 + 설정)
+├── SearchBar (Command 컴포넌트)
+├── FavoriteLocations (Button 컴포넌트들)
+└── LocationButton (현재 위치)
+
+Main Content
+├── CurrentWeather (Card 컴포넌트)
+├── HourlyForecast (ScrollArea + Card)
+└── WeeklyForecast (Card 리스트)
+
+Footer (정보 표시)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3.2 shadcn/ui 컴포넌트 활용
+- **Card**: 날씨 정보 섹션 래핑
+- **Command**: 지역 검색 자동완성
+- **Button**: 즐겨찾기, 새로고침, 설정
+- **ScrollArea**: 시간별 예보 가로 스크롤
+- **Badge**: 날씨 상태, 온도 표시
+- **Separator**: 섹션 구분선
+- **Skeleton**: 로딩 상태 표시
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 4. 데이터 연동 요구사항
 
-## Learn More
+### 4.1 날씨 API 연동
+- **권장 API**: OpenWeatherMap 또는 AccuWeather
+- **데이터 갱신**: 10분 간격 자동 새로고침
+- **오프라인 대응**: 마지막 데이터 캐싱 (1시간)
 
-To learn more about Next.js, take a look at the following resources:
+### 4.2 지역 데이터
+- **데이터 소스**: 행정안전부 주소 API 또는 정적 JSON 파일
+- **검색 기능**: Fuzzy search 라이브러리 활용
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 5. 개발 구현 단계
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 1단계: 프로젝트 기본 설정 및 환경 구성
+- shadcn/ui 설치 및 구성
+- 기본 테마 설정 (다크모드/라이트모드)
+- 필요한 라이브러리 설치 (Chart.js 또는 Recharts)
+- OpenWeatherMap API 키 설정 및 환경변수 구성
 
-## Deploy on Vercel
+### 2단계: 기본 레이아웃 구조 구현
+- Header 컴포넌트 (지역 선택 + 설정)
+- Main Content 영역 구현
+- Footer 컴포넌트 구현
+- 반응형 레이아웃 설정
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 3단계: 지역 선택 기능 구현
+- 지역 검색 기능 구현 (shadcn Command 컴포넌트 활용)
+- 한국 주요 도시 및 구/군 데이터 구성
+- 즐겨찾기 지역 기능 구현 (LocalStorage 활용)
+- 현재 위치 감지 기능 구현 (Geolocation API)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 4단계: 날씨 정보 표시 기능 구현
+- OpenWeatherMap API 연동
+- 현재 날씨 컴포넌트 구현
+  - 온도, 체감온도, 습도, 바람속도 표시
+  - 날씨 아이콘 및 상태 텍스트
+  - 일출/일몰 시간
+- 5일 예보 컴포넌트 구현
+  - 날짜별 최고/최저 온도
+  - 강수 확률
+  - 날씨 상태 아이콘
+- 시간별 예보 컴포넌트 구현 (24시간)
+  - 3시간 간격 날씨 정보
+  - 온도 그래프 구현
+
+### 5단계: 테스트 및 배포
+- 컴포넌트 테스트
+- 반응형 디자인 테스트
+- 성능 최적화
+- 배포 준비 및 실행
